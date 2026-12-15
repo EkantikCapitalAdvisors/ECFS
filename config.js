@@ -46,7 +46,7 @@
   // appends each response to a Google Sheet (see scripts/interest-apps-script.gs), or any form
   // service URL that accepts POST. Empty = the form opens a pre-filled email to SITE.email.
   const INTEREST = {
-    endpoint: '',
+    endpoint: 'https://script.google.com/macros/s/AKfycbwdYVhRwucU_mF6LLL8G0bYtED9rlglXKzD4iML1nzcZcPr0_rqPjQH7wLx1T3cZEw/exec',
   };
 
   const LIVE = {
