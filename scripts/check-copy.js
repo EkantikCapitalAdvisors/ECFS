@@ -31,6 +31,11 @@ const page = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 if (/backtest|demo record/i.test(page) && !page.includes('HYPOTHETICAL OR SIMULATED PERFORMANCE RESULTS HAVE CERTAIN LIMITATIONS')) {
   bad++; console.error('index.html mentions backtests or demo results without the hypothetical-performance statement');
 }
+// Before registration is effective, the page must carry the registration notice.
+const CFGC = require('../config.js');
+if (CFGC.COMPLIANCE.status !== 'registered' && !page.includes('not currently registered with the')) {
+  bad++; console.error('index.html is missing the registration notice (COMPLIANCE.status is ' + CFGC.COMPLIANCE.status + ')');
+}
 // The live snapshot must never carry an IBKR account number.
 const liveFile = path.join(ROOT, 'feeds', 'live.json');
 if (fs.existsSync(liveFile) && /\b[DU]\d{6,8}\b/.test(fs.readFileSync(liveFile, 'utf8'))) {

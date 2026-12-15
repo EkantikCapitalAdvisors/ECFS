@@ -12,6 +12,7 @@ const ROOT = path.join(__dirname, '..');
 const CFG = require(path.join(ROOT, 'config.js'));
 const REC = require(path.join(ROOT, 'lib/records.js'));
 const CAMP = require(path.join(ROOT, 'lib/campaigns.js'));
+const COMP = require(path.join(ROOT, 'lib/compliance.js'));
 const { findNulls, sanity } = require('./check-config.js');
 
 const args = new Set(process.argv.slice(2));
@@ -239,10 +240,16 @@ function context(live, demo) {
     'eng.futures.instrument': f.instrument, 'eng.options.instrument': o.instrument,
     'interest.endpoint': CFG.INTEREST.endpoint, 'interest.action': CFG.INTEREST.endpoint || 'mailto:' + CFG.SITE.email,
     'eng.futures.dashboardUrl': f.dashboardUrl, 'eng.options.dashboardUrl': o.dashboardUrl,
-    disclosure: CFG.DISCLOSURE, hypothetical: CFG.HYPOTHETICAL,
+    hypothetical: CFG.HYPOTHETICAL, regShort: COMP.short(CFG.COMPLIANCE), regAck: COMP.ack(CFG.COMPLIANCE),
     year: TODAY.slice(0, 4), buildId: require('crypto').createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'styles.css')) + fs.readFileSync(path.join(ROOT, 'app.js'))).digest('hex').slice(0, 8), buildMode: PROD ? 'prod' : 'dev',
   };
-  const html = { liveCampaign: liveSection(live), scoreboard: scoreboard(live), demoTable: d.table };
+  const note = COMP.notice(CFG.COMPLIANCE);
+  const html = {
+    liveCampaign: liveSection(live), scoreboard: scoreboard(live), demoTable: d.table,
+    regBar: note ? '<div class="regbar" role="note"><div class="wrap"><strong>Registration notice.</strong> ' + esc(note) + ' <a href="#disclosures">Important disclosures</a></div></div>' : '',
+    regNote: note ? '<aside class="callout callout--reg" aria-label="Registration notice"><p class="eyebrow eyebrow--gold-text">REGISTRATION NOTICE</p><p>' + esc(note) + '</p></aside>' : '',
+    disclosures: COMP.disclosures(CFG).map(x => '      <div class="disc"><h3>' + esc(x.h) + '</h3><p>' + esc(x.p) + '</p></div>').join('\n'),
+  };
   return { t, html };
 }
 

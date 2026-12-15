@@ -80,12 +80,21 @@
   // Fields that may be null without blocking a production build.
   const OPTIONAL_NULLS = [];
 
-  const DISCLOSURE =
-    'Ekantik Capital Advisors LLC is a financial publisher. This page is educational, of general circulation and not personalized to anyone. It is not investment advice and not an offer to sell, or a solicitation of an offer to buy, any security or advisory service. Registering interest creates no obligation on either side. The 2% monthly yield (net of fees), 10% quarterly return (before fees) and 10% drawdown figures are targets, not forecasts or promises; many quarters may miss them, and losses can exceed the drawdown limit. The targets were derived from backtests and a demo record, which are hypothetical. Each quarter is a separate campaign: this is not a compounding strategy, some quarters may not be traded, and quarterly results should not be added together or converted to an annual figure. Live campaign figures come from a single Interactive Brokers account, are time-weighted, exclude deposits and withdrawals, and are after commissions but before any subscription fees; your results will differ with timing, slippage, sizing and adherence. Futures are leveraged and losses can exceed the amount deposited. Options can lose the full premium paid. Past performance is not indicative of future results.';
+  // Registration status drives the notice bar, the note by the form and the footer disclosures.
+  //   status: 'preparing' (not yet filed) | 'filed' (application pending) | 'registered'
+  const COMPLIANCE = {
+    firm: 'Ekantik Capital Advisors LLC',
+    status: 'preparing',
+    registration: 'commodity trading advisor (CTA)',
+    regulator: 'Commodity Futures Trading Commission (CFTC)',
+    sro: 'National Futures Association (NFA)',
+    nfaId: '',              // required once status is 'registered'
+    acceptingFunds: false,  // no accounts opened, managed or funded before registration is effective
+  };
 
   // CFTC Rule 4.41(b)(1) statement for hypothetical or simulated results.
   const HYPOTHETICAL =
     'HYPOTHETICAL OR SIMULATED PERFORMANCE RESULTS HAVE CERTAIN LIMITATIONS. UNLIKE AN ACTUAL PERFORMANCE RECORD, SIMULATED RESULTS DO NOT REPRESENT ACTUAL TRADING. ALSO, SINCE THE TRADES HAVE NOT BEEN EXECUTED, THE RESULTS MAY HAVE UNDER-OR-OVER COMPENSATED FOR THE IMPACT, IF ANY, OF CERTAIN MARKET FACTORS, SUCH AS LACK OF LIQUIDITY. SIMULATED TRADING PROGRAMS IN GENERAL ARE ALSO SUBJECT TO THE FACT THAT THEY ARE DESIGNED WITH THE BENEFIT OF HINDSIGHT. NO REPRESENTATION IS BEING MADE THAT ANY ACCOUNT WILL OR IS LIKELY TO ACHIEVE PROFIT OR LOSSES SIMILAR TO THOSE SHOWN.';
 
-  return { SITE, TARGET, PORTFOLIO, CAMPAIGNS, INTEREST, LIVE, DEMO, ENGINES, OPTIONAL_NULLS, DISCLOSURE, HYPOTHETICAL };
+  return { SITE, TARGET, PORTFOLIO, CAMPAIGNS, INTEREST, LIVE, DEMO, ENGINES, OPTIONAL_NULLS, COMPLIANCE, HYPOTHETICAL };
 });

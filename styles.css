@@ -232,9 +232,21 @@ html:not(.js) .menu-btn { display: none; }
 .faq details[open] summary::after { content: '−'; }
 .faq details p { margin: 0 0 18px; }
 
+/* Registration notice */
+.regbar { background: var(--flag-bg); color: #7F1D1D; font-size: 13px; line-height: 1.5; padding: 8px 0; border-bottom: 1px solid #FCA5A5; }
+.regbar a { color: #7F1D1D; font-weight: 700; }
+.callout--reg { max-width: none; border-top-color: var(--flag); background: var(--flag-bg); margin: 16px 0 0; }
+.callout--reg .eyebrow { color: var(--flag-text); }
+.callout--reg p:last-child { margin: 0; color: #7F1D1D; }
+
 /* Footer */
 .footer { background: var(--navy-ink); color: #AEB7C7; padding: 48px 0; font-size: 13px; }
 .footer a { color: var(--gold); }
+.footer__h { font-size: 24px; color: var(--white); margin-bottom: 16px; scroll-margin-top: 80px; }
+.discs { display: grid; gap: 14px 32px; max-width: 1080px; margin-bottom: 28px; }
+@media (min-width: 900px) { .discs { grid-template-columns: 1fr 1fr; } }
+.disc h3 { font: 700 12px/1.4 var(--sans); letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin: 0 0 4px; }
+.disc p { margin: 0; font-size: 13px; line-height: 1.6; }
 .disclosure { max-width: 900px; }
 
 /* Missing data */

@@ -29,6 +29,7 @@ function sanity(cfg) {
   if (!(T.capacityUsd >= T.minAccountUsd)) errs.push('TARGET.capacityUsd must be at least TARGET.minAccountUsd');
   if (T.monthlyYieldPct * 3 > T.quarterReturnPct) errs.push('Three months of TARGET.monthlyYieldPct exceed TARGET.quarterReturnPct');
   if (!/HYPOTHETICAL OR SIMULATED PERFORMANCE RESULTS/.test(cfg.HYPOTHETICAL || '')) errs.push('HYPOTHETICAL statement missing');
+  errs.push(...require('../lib/compliance.js').problems(cfg));
   return errs;
 }
 

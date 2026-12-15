@@ -14,6 +14,8 @@
 
 <a class="skip" href="#main">Skip to content</a>
 
+{{regBar}}
+
 <header class="topbar">
   <div class="wrap topbar__in">
     <a class="wordmark" href="#top">Ekantik Capital Advisors</a>
@@ -37,7 +39,7 @@
   <div class="wrap">
     <p class="eyebrow eyebrow--gold">CASH-FLOW STRATEGY · {{minAccount}} MINIMUM · LIMITED TO {{capacityShort}}</p>
     <h1>Target {{monthlyYield}} a month, net of fees. Keep drawdown under {{ddLimit}}.</h1>
-    <p class="lede">A target of {{monthlyYield}} a month in yield, net of fees, from one {{minAccount}} portfolio running two engines: S&amp;P 500 futures (ES / MES) and short-dated index options. Every calendar quarter is a campaign with two numbers to hit: {{target}} before fees, with drawdown under {{ddLimit}}. Each campaign is scored in public from a live {{live.broker}} account, updated every trading day.</p>
+    <p class="lede">A target of {{monthlyYield}} a month in yield, net of fees, from one {{minAccount}} portfolio running two engines: S&amp;P 500 futures (ES / MES) and short-dated index options. Every calendar quarter is a campaign with two numbers to hit: {{target}} before fees, with drawdown under {{ddLimit}}. Each campaign is scored in public from a live {{live.broker}} account, the principal’s own, updated every trading day.</p>
     <ul class="targets" aria-label="Campaign targets">
       <li><span class="targets__k">Yield target</span><span class="targets__v num">{{monthlyYield}}</span><span class="targets__s">a month, net of fees</span></li>
       <li><span class="targets__k">Campaign target</span><span class="targets__v num">{{target}}</span><span class="targets__s">a quarter, before fees</span></li>
@@ -49,14 +51,14 @@
       <a class="btn btn--gold" href="#interest" data-evt="interest_cta">Register your interest →</a>
       <a class="btn btn--outline" href="#live">See this quarter’s campaign</a>
     </div>
-    <p class="fine">Educational content. Not investment advice. Futures and options carry substantial risk of loss. Past performance is not indicative of future results.</p>
+    <p class="fine">Not an offer and not investment advice. Futures and options carry substantial risk of loss, including more than you deposit. Past performance is not indicative of future results. See <a class="link-gold" href="#disclosures">important disclosures</a>.</p>
   </div>
 </section>
 
 <!-- LIVE CAMPAIGN -->
 <section id="live" class="sec reveal">
   <div class="wrap">
-    <p class="eyebrow">LIVE · {{live.broker}} ACCOUNT · UPDATED EVERY TRADING DAY</p>
+    <p class="eyebrow">LIVE · PRINCIPAL’S OWN {{live.broker}} ACCOUNT · UPDATED EVERY TRADING DAY</p>
     <h2>This quarter’s campaign.</h2>
 {{liveCampaign}}
   </div>
@@ -150,6 +152,7 @@
   <div class="wrap">
     <p class="eyebrow">NOW TAKING EXPRESSIONS OF INTEREST · {{capacityShort}} TOTAL</p>
     <h2>Register your interest.</h2>
+{{regNote}}
     <aside class="callout callout--capacity" aria-label="Capacity">
       <p><strong>The strategy is limited to {{capacity}} in total.</strong> A short-horizon S&amp;P 500 futures and options strategy can only take so much capital before fills start to slip, so total capital is held to {{capacity}}. Places are filled first come, first served, in the order interest is registered. Once the limit is reached, new interest goes to a waiting list.</p>
     </aside>
@@ -186,7 +189,7 @@
           </select></div>
         <div class="field"><label for="f-note">Anything you would like us to know? <span class="opt">(optional)</span></label><textarea id="f-note" name="message" rows="3"></textarea></div>
         <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
-        <label class="check"><input type="checkbox" name="acknowledged" value="yes" required> <span>I understand this registers interest only. It is not an offer or a commitment, the {{monthlyYield}} monthly yield is a target and not a forecast, and trading futures and options can lose money, including more than I put in.</span></label>
+        <label class="check"><input type="checkbox" name="acknowledged" value="yes" required> <span>{{regAck}} This is not an offer or a commitment, the {{monthlyYield}} monthly yield is a target and not a forecast, and trading futures and options can lose money, including more than I put in.</span></label>
         <button class="btn btn--gold" type="submit">Register interest</button>
         <p class="form__status" role="status" aria-live="polite"></p>
         <p class="fine">We use your details only to contact you about the Cash-Flow Strategy. We do not sell or share them.</p>
@@ -204,14 +207,14 @@
       <details><summary>Why would a quarter not be traded?</summary><p><em>When conditions don’t fit the rules, not trading is the plan. A quarter sat out is shown as “Sat out” on the scoreboard. It is not counted as met or missed.</em></p></details>
       <details><summary>What does “{{target}} a quarter” mean?</summary><p><em>It is the target for each calendar quarter: the whole portfolio’s return from the first trading day to the last, after commissions. It is a target, not a forecast. Some quarters will miss it.</em></p></details>
       <details><summary>How is drawdown measured?</summary><p><em>From the highest account value reached during the quarter (the quarter’s starting value counts) to the lowest point after it, using daily closing values. The campaign aims to keep that under {{ddLimit}}.</em></p></details>
-      <details><summary>Where do the live numbers come from?</summary><p><em>From a live {{live.broker}} account, read every trading day through the broker’s own reporting. Only percentages are published. The account number and balance are not.</em></p></details>
+      <details><summary>Where do the live numbers come from?</summary><p><em>From the firm principal’s own {{live.broker}} account, read every trading day through the broker’s reporting. It is a proprietary account, not a client account. Only percentages are published; the account number and balance are not.</em></p></details>
       <details><summary>Why show backtests and demo records at all?</summary><p><em>They are how the {{target}} target was set. They are hypothetical, so they sit in their own section, labeled, with the required statement. The live campaigns are the real record.</em></p></details>
       <details><summary>When does the first live campaign start?</summary><p><em>{{firstCampaignStart}}. It runs to the end of {{firstCampaignLabel}} and is scored the next trading day.</em></p></details>
       <details><summary>What happens in a losing quarter?</summary><p><em>It is marked as a miss on the scoreboard and stays there. The next quarter starts a new campaign.</em></p></details>
       <details><summary>What does the {{monthlyYield}} monthly yield mean?</summary><p><em>It is the target paid out each month, after fees, from a {{target}} quarterly campaign target that also funds fees and a buffer. It is a target, not a forecast. Some months and some quarters will fall short, and some quarters may not be traded. Yields are not compounded or added into a yearly figure.</em></p></details>
       <details><summary>How does {{monthlyYield}} a month relate to the {{target}} quarterly campaign target?</summary><p><em>The {{target}} campaign target is the portfolio’s return for the quarter, before fees. Of that, {{quarterYield}} ({{monthlyYield}} a month for three months) is the yield target paid to you. The remaining {{bufferFees}} goes to fees and to a buffer that helps steady the monthly yield when a quarter comes in below target. A quarter that misses {{target}} may not cover the full yield; the buffer is there to help, not to promise it.</em></p></details>
       <details><summary>What does the strategy trade?</summary><p><em>S&amp;P 500 futures (ES and MES contracts) and short-dated index options.</em></p></details>
-      <details><summary>How do I take part?</summary><p><em>Register your interest using the form on this page. We will contact you to talk it through. Registering commits you to nothing.</em></p></details>
+      <details><summary>How do I take part?</summary><p><em>Register your interest using the form on this page and we will contact you. {{regShort}} Registering interest commits you to nothing.</em></p></details>
       <details><summary>Why is capacity limited to {{capacityShort}}?</summary><p><em>The strategy trades short-horizon S&amp;P 500 futures and options. Above a certain size, orders start to move fills against us and results suffer. Holding total capital to {{capacity}} keeps the strategy at a size it can trade well. Places are filled in the order interest is registered; after that, new interest goes to a waiting list.</em></p></details>
       <details><summary>Do I need {{minAccount}}?</summary><p><em>The strategy is sized for a {{minAccount}} portfolio. Book a call to talk through a different account size.</em></p></details>
     </div>
@@ -235,8 +238,10 @@
 
 <footer class="footer">
   <div class="wrap">
-    <p class="disclosure">{{disclosure}}</p>
-    <p class="disclosure">{{hypothetical}}</p>
+    <h2 id="disclosures" class="footer__h">Important disclosures</h2>
+    <div class="discs">
+{{disclosures}}
+    </div>
     <p class="copy">© <span data-year>{{year}}</span> {{site.publisher}} · <a href="{{site.homeUrl}}">ekantikcapital.com</a></p>
   </div>
 </footer>
