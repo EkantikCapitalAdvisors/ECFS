@@ -42,8 +42,9 @@
       // '2027-Q1': { satOut: false, learnings: '' },
     },
   };
-  // Register-interest form. endpoint: a form service URL that accepts POST
-  // (e.g. a Formspree form URL). Empty = the form opens a pre-filled email to SITE.email.
+  // Register-interest form. endpoint: the Google Apps Script web-app URL (ends in /exec) that
+  // appends each response to a Google Sheet (see scripts/interest-apps-script.gs), or any form
+  // service URL that accepts POST. Empty = the form opens a pre-filled email to SITE.email.
   const INTEREST = {
     endpoint: '',
   };

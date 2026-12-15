@@ -67,8 +67,14 @@
       if (endpoint) {
         btnEl.disabled = true; say('Sending…');
         try {
-          const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+          // Google Apps Script web apps take a plain form post (no preflight); other services take JSON.
+          const gas = /^https:\/\/script\.google\.com\//.test(endpoint);
+          const r = await fetch(endpoint, gas
+            ? { method: 'POST', body: new URLSearchParams(data) }
+            : { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
           if (!r.ok) throw new Error('HTTP ' + r.status);
+          const res = await r.json().catch(() => ({ ok: true }));
+          if (res && res.ok === false) throw new Error(res.error || 'rejected');
           form.reset();
           say('Thank you. Your interest is registered and we will be in touch.', 'ok');
           track('interest_submit', { portfolio_size: data.portfolio_size });
