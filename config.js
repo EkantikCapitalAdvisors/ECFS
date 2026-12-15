@@ -19,7 +19,8 @@
 
   // The two numbers every quarter is scored on.
   const TARGET = {
-    quarterReturnPct: 0.10, // target return per calendar quarter
+    monthlyYieldPct: 0.02,  // target monthly yield to the investor, net of fees
+    quarterReturnPct: 0.10, // campaign target: portfolio return per calendar quarter, before fees
     maxDrawdownPct: 0.10,   // drawdown limit per quarter (must stay below)
     minAccountUsd: 50000,
   };
@@ -40,6 +41,12 @@
       // '2027-Q1': { satOut: false, learnings: '' },
     },
   };
+  // Register-interest form. endpoint: a form service URL that accepts POST
+  // (e.g. a Formspree form URL). Empty = the form opens a pre-filled email to SITE.email.
+  const INTEREST = {
+    endpoint: '',
+  };
+
   const LIVE = {
     broker: 'Interactive Brokers',
     showDollars: false, // percentages only on the public page
@@ -59,13 +66,11 @@
     futures: {
       name: 'Futures engine',
       instrument: 'S&P 500 futures (ES / MES)',
-      discordUrl: 'https://discord.gg/GprT4S8Vrj',
       dashboardUrl: 'https://accelerator.ekantikcapital.com/experiment.html',
     },
     options: {
       name: 'Options engine',
       instrument: 'Short-dated index options',
-      discordUrl: 'https://discord.gg/GawjC6ef7t',
       dashboardUrl: 'https://accelerator.ekantikcapital.com/options-dashboard.html',
     },
   };
@@ -74,11 +79,11 @@
   const OPTIONAL_NULLS = [];
 
   const DISCLOSURE =
-    'Ekantik Capital Advisors LLC is a financial publisher. This page is educational, of general circulation and not personalized to anyone. It is not investment advice and not an offer to sell, or a solicitation of an offer to buy, any security or advisory service. The 10% quarterly return and 10% drawdown figures are targets, not forecasts or promises; many quarters may miss them, and losses can exceed the drawdown limit. The targets were derived from backtests and a demo record, which are hypothetical. Each quarter is a separate campaign: this is not a compounding strategy, some quarters may not be traded, and quarterly results should not be added together or converted to an annual figure. Live campaign figures come from a single Interactive Brokers account, are time-weighted, exclude deposits and withdrawals, and are after commissions but before any subscription fees; your results will differ with timing, slippage, sizing and adherence. Futures are leveraged and losses can exceed the amount deposited. Options can lose the full premium paid. Past performance is not indicative of future results.';
+    'Ekantik Capital Advisors LLC is a financial publisher. This page is educational, of general circulation and not personalized to anyone. It is not investment advice and not an offer to sell, or a solicitation of an offer to buy, any security or advisory service. Registering interest creates no obligation on either side. The 2% monthly yield (net of fees), 10% quarterly return (before fees) and 10% drawdown figures are targets, not forecasts or promises; many quarters may miss them, and losses can exceed the drawdown limit. The targets were derived from backtests and a demo record, which are hypothetical. Each quarter is a separate campaign: this is not a compounding strategy, some quarters may not be traded, and quarterly results should not be added together or converted to an annual figure. Live campaign figures come from a single Interactive Brokers account, are time-weighted, exclude deposits and withdrawals, and are after commissions but before any subscription fees; your results will differ with timing, slippage, sizing and adherence. Futures are leveraged and losses can exceed the amount deposited. Options can lose the full premium paid. Past performance is not indicative of future results.';
 
   // CFTC Rule 4.41(b)(1) statement for hypothetical or simulated results.
   const HYPOTHETICAL =
     'HYPOTHETICAL OR SIMULATED PERFORMANCE RESULTS HAVE CERTAIN LIMITATIONS. UNLIKE AN ACTUAL PERFORMANCE RECORD, SIMULATED RESULTS DO NOT REPRESENT ACTUAL TRADING. ALSO, SINCE THE TRADES HAVE NOT BEEN EXECUTED, THE RESULTS MAY HAVE UNDER-OR-OVER COMPENSATED FOR THE IMPACT, IF ANY, OF CERTAIN MARKET FACTORS, SUCH AS LACK OF LIQUIDITY. SIMULATED TRADING PROGRAMS IN GENERAL ARE ALSO SUBJECT TO THE FACT THAT THEY ARE DESIGNED WITH THE BENEFIT OF HINDSIGHT. NO REPRESENTATION IS BEING MADE THAT ANY ACCOUNT WILL OR IS LIKELY TO ACHIEVE PROFIT OR LOSSES SIMILAR TO THOSE SHOWN.';
 
-  return { SITE, TARGET, PORTFOLIO, CAMPAIGNS, LIVE, DEMO, ENGINES, OPTIONAL_NULLS, DISCLOSURE, HYPOTHETICAL };
+  return { SITE, TARGET, PORTFOLIO, CAMPAIGNS, INTEREST, LIVE, DEMO, ENGINES, OPTIONAL_NULLS, DISCLOSURE, HYPOTHETICAL };
 });

@@ -21,12 +21,12 @@
     <nav id="nav" class="nav" aria-label="Sections">
       <a href="#live">This Quarter</a>
       <a href="#campaigns">Scoreboard</a>
-      <a href="#reference">Where 10% Comes From</a>
+      <a href="#reference">Track Record</a>
       <a href="#how">How It Works</a>
       <a href="#risk">Risk</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn--gold btn--sm" href="#follow">Follow live</a>
+    <a class="btn btn--gold btn--sm" href="#interest" data-evt="interest_cta">Register interest</a>
   </div>
 </header>
 
@@ -36,19 +36,20 @@
 <section id="top" class="sec sec--navy hero">
   <div class="wrap">
     <p class="eyebrow eyebrow--gold">CASH-FLOW STRATEGY · {{minAccount}} MINIMUM · SCORED EVERY QUARTER</p>
-    <h1>Target {{target}} a quarter. Keep drawdown under {{ddLimit}}.</h1>
-    <p class="lede">One {{minAccount}} portfolio running two engines: S&amp;P 500 futures (ES / MES) and short-dated index options. Every calendar quarter is a campaign with two numbers to hit. Each campaign is scored in public from a live {{live.broker}} account, updated every trading day.</p>
+    <h1>Target {{monthlyYield}} a month, net of fees. Keep drawdown under {{ddLimit}}.</h1>
+    <p class="lede">A target of {{monthlyYield}} a month in yield, net of fees, from one {{minAccount}} portfolio running two engines: S&amp;P 500 futures (ES / MES) and short-dated index options. Every calendar quarter is a campaign with two numbers to hit: {{target}} before fees, with drawdown under {{ddLimit}}. Each campaign is scored in public from a live {{live.broker}} account, updated every trading day.</p>
     <ul class="targets" aria-label="Campaign targets">
-      <li><span class="targets__k">Return target</span><span class="targets__v num">{{target}}</span><span class="targets__s">per quarter</span></li>
-      <li><span class="targets__k">Drawdown limit</span><span class="targets__v num">&lt; {{ddLimit}}</span><span class="targets__s">per quarter</span></li>
+      <li><span class="targets__k">Yield target</span><span class="targets__v num">{{monthlyYield}}</span><span class="targets__s">a month, net of fees</span></li>
+      <li><span class="targets__k">Campaign target</span><span class="targets__v num">{{target}}</span><span class="targets__s">a quarter, before fees</span></li>
+      <li><span class="targets__k">Drawdown limit</span><span class="targets__v num">&lt; {{ddLimit}}</span><span class="targets__s">a quarter</span></li>
       <li><span class="targets__k">Minimum</span><span class="targets__v num">{{minAccount}}</span><span class="targets__s">portfolio</span></li>
     </ul>
     <p class="note-gold"><em>Each quarter stands alone. This is not a compounding strategy, and some quarters may not be traded at all. Targets, not forecasts: they were set from backtests and a demo record, which are hypothetical.</em></p>
     <div class="actions">
-      <a class="btn btn--gold" href="#live">See this quarter’s campaign →</a>
-      <a class="btn btn--outline" href="{{site.bookCallUrl}}" target="_blank" rel="noopener" data-evt="book_call_click">Book a 30-minute call</a>
+      <a class="btn btn--gold" href="#interest" data-evt="interest_cta">Register your interest →</a>
+      <a class="btn btn--outline" href="#live">See this quarter’s campaign</a>
     </div>
-    <p class="fine">Educational trade alerts. Not investment advice. Futures and options carry substantial risk of loss. Past performance is not indicative of future results.</p>
+    <p class="fine">Educational content. Not investment advice. Futures and options carry substantial risk of loss. Past performance is not indicative of future results.</p>
   </div>
 </section>
 
@@ -119,9 +120,9 @@
         <p>Returns are time-weighted from the daily account value, after commissions, with deposits and withdrawals taken out.</p>
       </article>
       <article class="card card--dark">
-        <h3>Your account</h3>
-        <p>Alerts post in Discord as they happen. You place every trade yourself, in your own account.</p>
-        <p>Your money stays at your broker. We never have access.</p>
+        <h3>The yield</h3>
+        <p>The yield target is {{monthlyYield}} a month, net of fees. Quarters are not stacked into a yearly figure.</p>
+        <p>Past campaigns and the demo record are here for reference. They are not a promise of what comes next.</p>
       </article>
     </div>
   </div>
@@ -137,26 +138,54 @@
       <li><svg aria-hidden="true" viewBox="0 0 24 24" class="ico"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18v.01"/></svg><em>The {{ddLimit}} drawdown limit is what the rules aim to stay inside. It is not a floor. Futures can gap, and a loss can run past it.</em></li>
       <li><svg aria-hidden="true" viewBox="0 0 24 24" class="ico"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18v.01"/></svg><em>Futures are leveraged. Losses can exceed the amount deposited.</em></li>
       <li><svg aria-hidden="true" viewBox="0 0 24 24" class="ico"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18v.01"/></svg><em>The options sleeve can go to zero. Treat the full {{optionsSleeve}} as at risk.</em></li>
-      <li><svg aria-hidden="true" viewBox="0 0 24 24" class="ico"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18v.01"/></svg><em>Backtests and demo records are hypothetical. The live campaigns are the record that counts, and that record starts {{firstCampaignStart}}.</em></li>
+      <li><svg aria-hidden="true" viewBox="0 0 24 24" class="ico"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18v.01"/></svg><em>Backtests and demo records are hypothetical. The live campaigns are the record that counts, and that record starts {{firstCampaignStart}}. The {{monthlyYield}} monthly yield is a target, not a forecast.</em></li>
     </ul>
   </div>
 </section>
 
-<!-- FOLLOW -->
-<section id="follow" class="sec reveal">
+<!-- INTEREST -->
+<section id="interest" class="sec reveal">
   <div class="wrap">
-    <h2>Watch a campaign first. Decide later.</h2>
-    <ol class="steps">
-      <li><span class="steps__n">1</span><div><strong>Observe.</strong> <em>Join both Discords. Every entry, exit and rule change posts there. Free.</em></div></li>
-      <li><span class="steps__n">2</span><div><strong>Validate.</strong> <em>Watch this page through a full quarter. See a bad week, not only a good one.</em></div></li>
-      <li><span class="steps__n">3</span><div><strong>Decide.</strong> <em>If you go ahead, you place the trades yourself, in your own account at your own broker. Accounts start at {{minAccount}}.</em></div></li>
-    </ol>
-    <div class="actions">
-      <a class="btn btn--gold" href="{{eng.futures.discordUrl}}" target="_blank" rel="noopener" data-evt="discord_click" data-engine-evt="futures">Futures engine Discord ↗</a>
-      <a class="btn btn--gold" href="{{eng.options.discordUrl}}" target="_blank" rel="noopener" data-evt="discord_click" data-engine-evt="options">Options engine Discord ↗</a>
-      <a class="btn btn--outline" href="{{site.bookCallUrl}}" target="_blank" rel="noopener" data-evt="book_call_click">Book a 30-minute call</a>
+    <p class="eyebrow">NOW TAKING EXPRESSIONS OF INTEREST</p>
+    <h2>Register your interest.</h2>
+    <div class="interest">
+      <div class="interest__copy prose">
+        <p>Tell us a little about yourself and we will be in touch to talk it through. Registering commits you to nothing, and nothing is offered or sold through this form.</p>
+        <ul class="facts facts--plain">
+          <li>Portfolios start at {{minAccount}}.</li>
+          <li>Target: {{monthlyYield}} a month in yield, net of fees. A target, not a forecast.</li>
+          <li>Each quarter is a campaign, scored in public on this page.</li>
+          <li>Past campaigns and the demo record are for reference only.</li>
+        </ul>
+        <p class="fine">Prefer a conversation first? <a href="{{site.bookCallUrl}}" target="_blank" rel="noopener" data-evt="book_call_click">Book a 30-minute call</a> or email <a href="mailto:{{site.email}}">{{site.email}}</a>.</p>
+      </div>
+      <form class="form card card--accent" id="interest-form" action="{{interest.action}}" method="post" data-endpoint="{{interest.endpoint}}" data-mailto="{{site.email}}" novalidate>
+        <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-phone">Phone <span class="opt">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="f-size">Portfolio size you are considering</label>
+          <select id="f-size" name="portfolio_size" required>
+            <option value="">Choose one</option>
+            <option>$50,000 – $100,000</option>
+            <option>$100,000 – $250,000</option>
+            <option>$250,000 – $500,000</option>
+            <option>More than $500,000</option>
+          </select></div>
+        <div class="field"><label for="f-time">When would you like to start?</label>
+          <select id="f-time" name="timing">
+            <option value="">Choose one</option>
+            <option>Next quarter</option>
+            <option>Within 6 months</option>
+            <option>Just exploring</option>
+          </select></div>
+        <div class="field"><label for="f-note">Anything you would like us to know? <span class="opt">(optional)</span></label><textarea id="f-note" name="message" rows="3"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+        <label class="check"><input type="checkbox" name="acknowledged" value="yes" required> <span>I understand this registers interest only. It is not an offer or a commitment, the {{monthlyYield}} monthly yield is a target and not a forecast, and trading futures and options can lose money, including more than I put in.</span></label>
+        <button class="btn btn--gold" type="submit">Register interest</button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+        <p class="fine">We use your details only to contact you about the Cash-Flow Strategy. We do not sell or share them.</p>
+      </form>
     </div>
-    <p class="fine">Accounts start at {{minAccount}}. {{site.feeLine}}</p>
   </div>
 </section>
 
@@ -173,8 +202,11 @@
       <details><summary>Why show backtests and demo records at all?</summary><p><em>They are how the {{target}} target was set. They are hypothetical, so they sit in their own section, labeled, with the required statement. The live campaigns are the real record.</em></p></details>
       <details><summary>When does the first live campaign start?</summary><p><em>{{firstCampaignStart}}. It runs to the end of {{firstCampaignLabel}} and is scored the next trading day.</em></p></details>
       <details><summary>What happens in a losing quarter?</summary><p><em>It is marked as a miss on the scoreboard and stays there. The next quarter starts a new campaign.</em></p></details>
-      <details><summary>What do I trade?</summary><p><em>S&amp;P 500 futures (ES and MES contracts) and short-dated index options, from alerts posted in Discord. You place the trades in your own account.</em></p></details>
-      <details><summary>Do I need {{minAccount}}?</summary><p><em>Alerts are sized for a {{minAccount}} portfolio. Book a call to talk through a different account size.</em></p></details>
+      <details><summary>What does the {{monthlyYield}} monthly yield mean?</summary><p><em>It is the target paid out each month, after fees. It is a target, not a forecast. Some months and some quarters will fall short, and some quarters may not be traded. Yields are not compounded or added into a yearly figure.</em></p></details>
+      <details><summary>How does {{monthlyYield}} a month relate to the {{target}} quarterly campaign target?</summary><p><em>The {{target}} campaign target is the portfolio’s return for the quarter before fees. The {{monthlyYield}} monthly yield is the target to you after fees.</em></p></details>
+      <details><summary>What does the strategy trade?</summary><p><em>S&amp;P 500 futures (ES and MES contracts) and short-dated index options.</em></p></details>
+      <details><summary>How do I take part?</summary><p><em>Register your interest using the form on this page. We will contact you to talk it through. Registering commits you to nothing.</em></p></details>
+      <details><summary>Do I need {{minAccount}}?</summary><p><em>The strategy is sized for a {{minAccount}} portfolio. Book a call to talk through a different account size.</em></p></details>
     </div>
   </div>
 </section>
@@ -183,9 +215,9 @@
 <section class="sec sec--navy reveal">
   <div class="wrap wrap--narrow center">
     <h2>Two numbers and a lesson. Every quarter. In public.</h2>
-    <p><em>Watch a full campaign before you commit a dollar. Misses stay on the board, and so do the learnings.</em></p>
+    <p><em>Look through past campaigns and the demo record first. Misses stay on the board, and so do the learnings.</em></p>
     <div class="actions actions--center">
-      <a class="btn btn--gold" href="#follow">Follow live</a>
+      <a class="btn btn--gold" href="#interest" data-evt="interest_cta">Register your interest</a>
       <a class="btn btn--outline" href="{{site.bookCallUrl}}" target="_blank" rel="noopener" data-evt="book_call_click">Book a 30-minute call</a>
     </div>
     <p class="fine"><em>Or email <a class="link-gold" href="mailto:{{site.email}}">{{site.email}}</a></em></p>

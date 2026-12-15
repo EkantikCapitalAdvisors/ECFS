@@ -24,6 +24,8 @@ function sanity(cfg) {
   const T = cfg.TARGET;
   if (!(T.quarterReturnPct > 0 && T.quarterReturnPct < 1)) errs.push('TARGET.quarterReturnPct must be a fraction, e.g. 0.10');
   if (!(T.maxDrawdownPct > 0 && T.maxDrawdownPct < 1)) errs.push('TARGET.maxDrawdownPct must be a fraction, e.g. 0.10');
+  if (!(T.monthlyYieldPct > 0 && T.monthlyYieldPct < 1)) errs.push('TARGET.monthlyYieldPct must be a fraction, e.g. 0.02');
+  if (cfg.INTEREST.endpoint && !/^https:\/\//.test(cfg.INTEREST.endpoint)) errs.push('INTEREST.endpoint must be an https URL or empty');
   if (!/HYPOTHETICAL OR SIMULATED PERFORMANCE RESULTS/.test(cfg.HYPOTHETICAL || '')) errs.push('HYPOTHETICAL statement missing');
   return errs;
 }
