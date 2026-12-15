@@ -189,6 +189,12 @@ html:not(.js) .menu-btn { display: none; }
 .sec--ivory .empty { background: var(--white); }
 .asof { font-size: 14px; color: var(--slate); }
 
+/* Quarter split bar (How it works) */
+.split-bar { display: flex; height: 34px; border-radius: 4px; overflow: hidden; margin: 6px 0 14px; font: 600 12px/34px var(--sans); }
+.split-bar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 8px; }
+.split-bar__y { background: var(--gold); color: var(--navy-ink); }
+.split-bar__b { flex: 1; background: rgba(255,255,255,.14); color: #E7EAF0; }
+
 /* Follow */
 .steps { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 16px; }
 @media (min-width: 900px) { .steps { grid-template-columns: repeat(3, 1fr); } }

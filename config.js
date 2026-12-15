@@ -71,7 +71,7 @@
     },
     options: {
       name: 'Options engine',
-      instrument: 'Short-dated index options',
+      instrument: 'short-dated index options',
       dashboardUrl: 'https://accelerator.ekantikcapital.com/options-dashboard.html',
     },
   };

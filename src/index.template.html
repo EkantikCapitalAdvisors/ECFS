@@ -121,7 +121,9 @@
       </article>
       <article class="card card--dark">
         <h3>The yield</h3>
-        <p>The yield target is {{monthlyYield}} a month, net of fees. Quarters are not stacked into a yearly figure.</p>
+        <p>Of a {{target}} quarter, {{quarterYield}} ({{monthlyYield}} a month) is the yield target paid to you. The other {{bufferFees}} covers fees and builds a buffer that helps steady the monthly yield through softer months.</p>
+        <div class="split-bar" role="img" aria-label="{{target}} quarterly target: {{quarterYield}} yield to you, {{bufferFees}} to fees and buffer"><span class="split-bar__y" style="width:{{yieldShare}}%">{{quarterYield}} yield to you</span><span class="split-bar__b">{{bufferFees}} fees &amp; buffer</span></div>
+        <p>Quarters are not stacked into a yearly figure.</p>
         <p>Past campaigns and the demo record are here for reference. They are not a promise of what comes next.</p>
       </article>
     </div>
@@ -206,8 +208,8 @@
       <details><summary>Why show backtests and demo records at all?</summary><p><em>They are how the {{target}} target was set. They are hypothetical, so they sit in their own section, labeled, with the required statement. The live campaigns are the real record.</em></p></details>
       <details><summary>When does the first live campaign start?</summary><p><em>{{firstCampaignStart}}. It runs to the end of {{firstCampaignLabel}} and is scored the next trading day.</em></p></details>
       <details><summary>What happens in a losing quarter?</summary><p><em>It is marked as a miss on the scoreboard and stays there. The next quarter starts a new campaign.</em></p></details>
-      <details><summary>What does the {{monthlyYield}} monthly yield mean?</summary><p><em>It is the target paid out each month, after fees. It is a target, not a forecast. Some months and some quarters will fall short, and some quarters may not be traded. Yields are not compounded or added into a yearly figure.</em></p></details>
-      <details><summary>How does {{monthlyYield}} a month relate to the {{target}} quarterly campaign target?</summary><p><em>The {{target}} campaign target is the portfolio’s return for the quarter before fees. The {{monthlyYield}} monthly yield is the target to you after fees.</em></p></details>
+      <details><summary>What does the {{monthlyYield}} monthly yield mean?</summary><p><em>It is the target paid out each month, after fees, from a {{target}} quarterly campaign target that also funds fees and a buffer. It is a target, not a forecast. Some months and some quarters will fall short, and some quarters may not be traded. Yields are not compounded or added into a yearly figure.</em></p></details>
+      <details><summary>How does {{monthlyYield}} a month relate to the {{target}} quarterly campaign target?</summary><p><em>The {{target}} campaign target is the portfolio’s return for the quarter, before fees. Of that, {{quarterYield}} ({{monthlyYield}} a month for three months) is the yield target paid to you. The remaining {{bufferFees}} goes to fees and to a buffer that helps steady the monthly yield when a quarter comes in below target. A quarter that misses {{target}} may not cover the full yield; the buffer is there to help, not to promise it.</em></p></details>
       <details><summary>What does the strategy trade?</summary><p><em>S&amp;P 500 futures (ES and MES contracts) and short-dated index options.</em></p></details>
       <details><summary>How do I take part?</summary><p><em>Register your interest using the form on this page. We will contact you to talk it through. Registering commits you to nothing.</em></p></details>
       <details><summary>Why is capacity limited to {{capacityShort}}?</summary><p><em>The strategy trades short-horizon S&amp;P 500 futures and options. Above a certain size, orders start to move fills against us and results suffer. Holding total capital to {{capacity}} keeps the strategy at a size it can trade well. Places are filled in the order interest is registered; after that, new interest goes to a waiting list.</em></p></details>

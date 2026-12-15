@@ -232,7 +232,7 @@ function context(live, demo) {
     'site.title': CFG.SITE.title, 'site.bookCallUrl': CFG.SITE.bookCallUrl, 'site.email': CFG.SITE.email,
     'site.feeLine': CFG.SITE.feeLine, 'site.publisher': CFG.SITE.publisher, 'site.homeUrl': CFG.SITE.homeUrl,
     'live.broker': CFG.LIVE.broker,
-    monthlyYield: pct0(T.monthlyYieldPct), target: pct0(T.quarterReturnPct), ddLimit: pct0(T.maxDrawdownPct), minAccount: usd(T.minAccountUsd), capacity: usd(T.capacityUsd), capacityShort: '$' + (T.capacityUsd / 1e6).toString().replace(/\.0$/, '') + ' million',
+    monthlyYield: pct0(T.monthlyYieldPct), quarterYield: pct0(T.monthlyYieldPct * 3), bufferFees: pct0(T.quarterReturnPct - T.monthlyYieldPct * 3), yieldShare: Math.round(T.monthlyYieldPct * 3 / T.quarterReturnPct * 100), target: pct0(T.quarterReturnPct), ddLimit: pct0(T.maxDrawdownPct), minAccount: usd(T.minAccountUsd), capacity: usd(T.capacityUsd), capacityShort: '$' + (T.capacityUsd / 1e6).toString().replace(/\.0$/, '') + ' million',
     futuresSleeve: usd(CFG.PORTFOLIO.sleeves.futures), optionsSleeve: usd(CFG.PORTFOLIO.sleeves.options),
     demoStart: usd(CFG.DEMO.startUsd), demoSummary: d.summary,
     firstCampaignStart: longDate(first.start), firstCampaignLabel: CAMP.quarterLabel(CFG.CAMPAIGNS.firstQuarter),

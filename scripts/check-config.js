@@ -27,6 +27,7 @@ function sanity(cfg) {
   if (!(T.monthlyYieldPct > 0 && T.monthlyYieldPct < 1)) errs.push('TARGET.monthlyYieldPct must be a fraction, e.g. 0.02');
   if (cfg.INTEREST.endpoint && !/^https:\/\//.test(cfg.INTEREST.endpoint)) errs.push('INTEREST.endpoint must be an https URL or empty');
   if (!(T.capacityUsd >= T.minAccountUsd)) errs.push('TARGET.capacityUsd must be at least TARGET.minAccountUsd');
+  if (T.monthlyYieldPct * 3 > T.quarterReturnPct) errs.push('Three months of TARGET.monthlyYieldPct exceed TARGET.quarterReturnPct');
   if (!/HYPOTHETICAL OR SIMULATED PERFORMANCE RESULTS/.test(cfg.HYPOTHETICAL || '')) errs.push('HYPOTHETICAL statement missing');
   return errs;
 }
