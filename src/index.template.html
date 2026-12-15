@@ -35,14 +35,14 @@
 <!-- HERO -->
 <section id="top" class="sec sec--navy hero">
   <div class="wrap">
-    <p class="eyebrow eyebrow--gold">CASH-FLOW STRATEGY · {{minAccount}} MINIMUM · SCORED EVERY QUARTER</p>
+    <p class="eyebrow eyebrow--gold">CASH-FLOW STRATEGY · {{minAccount}} MINIMUM · LIMITED TO {{capacityShort}}</p>
     <h1>Target {{monthlyYield}} a month, net of fees. Keep drawdown under {{ddLimit}}.</h1>
     <p class="lede">A target of {{monthlyYield}} a month in yield, net of fees, from one {{minAccount}} portfolio running two engines: S&amp;P 500 futures (ES / MES) and short-dated index options. Every calendar quarter is a campaign with two numbers to hit: {{target}} before fees, with drawdown under {{ddLimit}}. Each campaign is scored in public from a live {{live.broker}} account, updated every trading day.</p>
     <ul class="targets" aria-label="Campaign targets">
       <li><span class="targets__k">Yield target</span><span class="targets__v num">{{monthlyYield}}</span><span class="targets__s">a month, net of fees</span></li>
       <li><span class="targets__k">Campaign target</span><span class="targets__v num">{{target}}</span><span class="targets__s">a quarter, before fees</span></li>
       <li><span class="targets__k">Drawdown limit</span><span class="targets__v num">&lt; {{ddLimit}}</span><span class="targets__s">a quarter</span></li>
-      <li><span class="targets__k">Minimum</span><span class="targets__v num">{{minAccount}}</span><span class="targets__s">portfolio</span></li>
+      <li><span class="targets__k">Minimum</span><span class="targets__v num">{{minAccount}}</span><span class="targets__s">portfolio · {{capacityShort}} total, first come, first served</span></li>
     </ul>
     <p class="note-gold"><em>Each quarter stands alone. This is not a compounding strategy, and some quarters may not be traded at all. Targets, not forecasts: they were set from backtests and a demo record, which are hypothetical.</em></p>
     <div class="actions">
@@ -146,13 +146,17 @@
 <!-- INTEREST -->
 <section id="interest" class="sec reveal">
   <div class="wrap">
-    <p class="eyebrow">NOW TAKING EXPRESSIONS OF INTEREST</p>
+    <p class="eyebrow">NOW TAKING EXPRESSIONS OF INTEREST · {{capacityShort}} TOTAL</p>
     <h2>Register your interest.</h2>
+    <aside class="callout callout--capacity" aria-label="Capacity">
+      <p><strong>The strategy is limited to {{capacity}} in total.</strong> A short-horizon S&amp;P 500 futures and options strategy can only take so much capital before fills start to slip, so total capital is held to {{capacity}}. Places are filled first come, first served, in the order interest is registered. Once the limit is reached, new interest goes to a waiting list.</p>
+    </aside>
     <div class="interest">
       <div class="interest__copy prose">
         <p>Tell us a little about yourself and we will be in touch to talk it through. Registering commits you to nothing, and nothing is offered or sold through this form.</p>
         <ul class="facts facts--plain">
           <li>Portfolios start at {{minAccount}}.</li>
+          <li>Total capacity is {{capacity}}, filled first come, first served.</li>
           <li>Target: {{monthlyYield}} a month in yield, net of fees. A target, not a forecast.</li>
           <li>Each quarter is a campaign, scored in public on this page.</li>
           <li>Past campaigns and the demo record are for reference only.</li>
@@ -206,6 +210,7 @@
       <details><summary>How does {{monthlyYield}} a month relate to the {{target}} quarterly campaign target?</summary><p><em>The {{target}} campaign target is the portfolio’s return for the quarter before fees. The {{monthlyYield}} monthly yield is the target to you after fees.</em></p></details>
       <details><summary>What does the strategy trade?</summary><p><em>S&amp;P 500 futures (ES and MES contracts) and short-dated index options.</em></p></details>
       <details><summary>How do I take part?</summary><p><em>Register your interest using the form on this page. We will contact you to talk it through. Registering commits you to nothing.</em></p></details>
+      <details><summary>Why is capacity limited to {{capacityShort}}?</summary><p><em>The strategy trades short-horizon S&amp;P 500 futures and options. Above a certain size, orders start to move fills against us and results suffer. Holding total capital to {{capacity}} keeps the strategy at a size it can trade well. Places are filled in the order interest is registered; after that, new interest goes to a waiting list.</em></p></details>
       <details><summary>Do I need {{minAccount}}?</summary><p><em>The strategy is sized for a {{minAccount}} portfolio. Book a call to talk through a different account size.</em></p></details>
     </div>
   </div>
@@ -215,7 +220,7 @@
 <section class="sec sec--navy reveal">
   <div class="wrap wrap--narrow center">
     <h2>Two numbers and a lesson. Every quarter. In public.</h2>
-    <p><em>Look through past campaigns and the demo record first. Misses stay on the board, and so do the learnings.</em></p>
+    <p><em>Look through past campaigns and the demo record first. Misses stay on the board, and so do the learnings. Capacity is limited to {{capacity}}, first come, first served.</em></p>
     <div class="actions actions--center">
       <a class="btn btn--gold" href="#interest" data-evt="interest_cta">Register your interest</a>
       <a class="btn btn--outline" href="{{site.bookCallUrl}}" target="_blank" rel="noopener" data-evt="book_call_click">Book a 30-minute call</a>

@@ -23,6 +23,7 @@
     quarterReturnPct: 0.10, // campaign target: portfolio return per calendar quarter, before fees
     maxDrawdownPct: 0.10,   // drawdown limit per quarter (must stay below)
     minAccountUsd: 50000,
+    capacityUsd: 3000000, // total capital the strategy will take, filled first come, first served
   };
 
   const PORTFOLIO = {
