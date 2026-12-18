@@ -16,6 +16,7 @@ a{color:#C8A951}a:hover{color:#E3CB86}
 .t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
 .cta:hover{background:#E3CB86}
 :focus-visible{outline:2px solid #C8A951;outline-offset:3px}
+@media (max-width: 520px){.live-t th,.live-t td{padding-left:8px !important;padding-right:8px !important}}
 </style>
 </head>
 <body>
@@ -269,8 +270,8 @@ a{color:#C8A951}a:hover{color:#E3CB86}
 <div style="display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-start; justify-content: space-between">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: #C8A951"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #C8A951; display: inline-block"></span>Live account · Tradovate records</div>
-<div style="font-family: 'Playfair Display', Georgia, serif; font-size: 28px; line-height: 1.25">Profit or loss, per $20,000 unit.</div>
-<p style="margin: 0; font-size: 15px; color: #D5DBE8">One unit is $20,000 of capital, the minimum. Every figure is what one unit made or lost after trading costs, taken from the broker's order records.</p>
+<div style="font-family: 'Playfair Display', Georgia, serif; font-size: 28px; line-height: 1.25">Profit or loss, as a percentage of capital.</div>
+<p style="margin: 0; font-size: 15px; color: #D5DBE8">Every figure is the return on capital after trading costs, taken from the broker's order records. Returns are measured on one $20,000 unit, the minimum.</p>
 <p style="margin: 0; font-size: 14px; color: #B4BED2">Record runs Dec 1, 2026 to Dec 18, 2026. Last updated from Tradovate records on Dec 18, 2026.</p>
 </div>
 </div>
@@ -278,20 +279,20 @@ a{color:#C8A951}a:hover{color:#E3CB86}
 
 <div style="flex: 1 1 240px; min-width: 0; border: 1px solid rgba(200,169,81,.3); padding: 18px 20px; display: flex; flex-direction: column; gap: 4px">
 <div style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #B4BED2">Since Dec 1, 2026</div>
-<div style="font-family: 'Playfair Display', Georgia, serif; font-size: 34px; line-height: 1.15; color: #FFFFFF">+$576</div>
-<div style="font-size: 13px; color: #B4BED2">+2.9% of one $20,000 unit</div>
+<div style="font-family: 'Playfair Display', Georgia, serif; font-size: 34px; line-height: 1.15; color: #FFFFFF">+2.9%</div>
+<div style="font-size: 13px; color: #B4BED2">return on capital, after trading costs</div>
 </div>
 
 <div style="flex: 1 1 240px; min-width: 0; border: 1px solid rgba(200,169,81,.3); padding: 18px 20px; display: flex; flex-direction: column; gap: 4px">
 <div style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #B4BED2">Latest day, Dec 18, 2026</div>
-<div style="font-family: 'Playfair Display', Georgia, serif; font-size: 34px; line-height: 1.15; color: #F0A39A">−$512</div>
-<div style="font-size: 13px; color: #B4BED2">−2.6% of one $20,000 unit</div>
+<div style="font-family: 'Playfair Display', Georgia, serif; font-size: 34px; line-height: 1.15; color: #F0A39A">−2.6%</div>
+<div style="font-size: 13px; color: #B4BED2">return on capital that day</div>
 </div>
 
 <div style="flex: 1 1 240px; min-width: 0; border: 1px solid rgba(200,169,81,.3); padding: 18px 20px; display: flex; flex-direction: column; gap: 4px">
-<div style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #B4BED2">Trading days</div>
-<div style="font-family: 'Playfair Display', Georgia, serif; font-size: 34px; line-height: 1.15; color: #FFFFFF">8</div>
-<div style="font-size: 13px; color: #B4BED2">5 ended in profit, 3 did not</div>
+<div style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #B4BED2">Days in profit</div>
+<div style="font-family: 'Playfair Display', Georgia, serif; font-size: 34px; line-height: 1.15; color: #FFFFFF">63%</div>
+<div style="font-size: 13px; color: #B4BED2">5 of 8 trading days</div>
 </div>
 
 </div>
@@ -312,71 +313,62 @@ a{color:#C8A951}a:hover{color:#E3CB86}
 </div>
 </div>
 <div style="overflow-x: auto; border: 1px solid rgba(200,169,81,.3)">
-<table class="t" style="width: 100%; min-width: 620px; font-size: 16px; font-variant-numeric: tabular-nums">
+<table class="t live-t" style="width: 100%; min-width: 260px; font-size: 16px; font-variant-numeric: tabular-nums">
 <thead>
 <tr>
-<th scope="col" style="width: 26%; text-align: left; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Day</th>
-<th scope="col" style="width: 38%; text-align: center; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Loss · Profit</th>
-<th scope="col" style="width: 20%; text-align: right; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Per $20k unit</th>
-<th scope="col" style="width: 16%; text-align: right; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Of the unit</th>
+<th scope="col" style="width: 30%; text-align: left; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Day</th>
+<th scope="col" style="width: 50%; text-align: center; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Loss · Profit</th>
+<th scope="col" style="width: 20%; text-align: right; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Return</th>
 </tr>
 </thead>
 <tbody>
 
 <tr>
-<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; border-bottom: 1px solid rgba(200,169,81,.2)">Dec 18, 2026</th>
+<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; min-width: 7em; border-bottom: 1px solid rgba(200,169,81,.2)">Dec 18, 2026</th>
 <td style="padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2)"><div aria-hidden="true" style="display: flex; align-items: center; height: 16px"><div style="flex: 1; display: flex; justify-content: flex-end"><div style="height: 14px; background: #F0A39A; width: 44.5%"></div></div><div style="width: 1px; height: 16px; background: #B4BED2"></div><div style="flex: 1; display: flex"><div style="height: 14px; background: #C8A951; width: 0.0%"></div></div></div></td>
-<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #F0A39A">−$512</td>
-<td style="text-align: right; padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2); color: #F0A39A">−2.6%</td>
+<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #F0A39A">−2.6%</td>
 </tr>
 
 <tr>
-<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; border-bottom: 1px solid rgba(200,169,81,.2)">Dec 17, 2026</th>
+<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; min-width: 7em; border-bottom: 1px solid rgba(200,169,81,.2)">Dec 17, 2026</th>
 <td style="padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2)"><div aria-hidden="true" style="display: flex; align-items: center; height: 16px"><div style="flex: 1; display: flex; justify-content: flex-end"><div style="height: 14px; background: #F0A39A; width: 0.0%"></div></div><div style="width: 1px; height: 16px; background: #B4BED2"></div><div style="flex: 1; display: flex"><div style="height: 14px; background: #C8A951; width: 56.9%"></div></div></div></td>
-<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+$654</td>
-<td style="text-align: right; padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+3.3%</td>
+<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+3.3%</td>
 </tr>
 
 <tr>
-<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; border-bottom: 1px solid rgba(200,169,81,.2)">Dec 16, 2026</th>
+<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; min-width: 7em; border-bottom: 1px solid rgba(200,169,81,.2)">Dec 16, 2026</th>
 <td style="padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2)"><div aria-hidden="true" style="display: flex; align-items: center; height: 16px"><div style="flex: 1; display: flex; justify-content: flex-end"><div style="height: 14px; background: #F0A39A; width: 71.2%"></div></div><div style="width: 1px; height: 16px; background: #B4BED2"></div><div style="flex: 1; display: flex"><div style="height: 14px; background: #C8A951; width: 0.0%"></div></div></div></td>
-<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #F0A39A">−$819</td>
-<td style="text-align: right; padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2); color: #F0A39A">−4.1%</td>
+<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #F0A39A">−4.1%</td>
 </tr>
 
 <tr>
-<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; border-bottom: 1px solid rgba(200,169,81,.2)">Dec 15, 2026</th>
+<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; min-width: 7em; border-bottom: 1px solid rgba(200,169,81,.2)">Dec 15, 2026</th>
 <td style="padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2)"><div aria-hidden="true" style="display: flex; align-items: center; height: 16px"><div style="flex: 1; display: flex; justify-content: flex-end"><div style="height: 14px; background: #F0A39A; width: 0.0%"></div></div><div style="width: 1px; height: 16px; background: #B4BED2"></div><div style="flex: 1; display: flex"><div style="height: 14px; background: #C8A951; width: 100.0%"></div></div></div></td>
-<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+$1,150</td>
-<td style="text-align: right; padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+5.8%</td>
+<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+5.8%</td>
 </tr>
 
 <tr>
-<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; border-bottom: 1px solid rgba(200,169,81,.2)">Dec 14, 2026</th>
+<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; min-width: 7em; border-bottom: 1px solid rgba(200,169,81,.2)">Dec 14, 2026</th>
 <td style="padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2)"><div aria-hidden="true" style="display: flex; align-items: center; height: 16px"><div style="flex: 1; display: flex; justify-content: flex-end"><div style="height: 14px; background: #F0A39A; width: 0.0%"></div></div><div style="width: 1px; height: 16px; background: #B4BED2"></div><div style="flex: 1; display: flex"><div style="height: 14px; background: #C8A951; width: 8.9%"></div></div></div></td>
-<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+$102</td>
-<td style="text-align: right; padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+0.5%</td>
+<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+0.5%</td>
 </tr>
 
 <tr>
-<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; border-bottom: 1px solid rgba(200,169,81,.2)">Dec 3, 2026</th>
+<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; min-width: 7em; border-bottom: 1px solid rgba(200,169,81,.2)">Dec 3, 2026</th>
 <td style="padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2)"><div aria-hidden="true" style="display: flex; align-items: center; height: 16px"><div style="flex: 1; display: flex; justify-content: flex-end"><div style="height: 14px; background: #F0A39A; width: 78.8%"></div></div><div style="width: 1px; height: 16px; background: #B4BED2"></div><div style="flex: 1; display: flex"><div style="height: 14px; background: #C8A951; width: 0.0%"></div></div></div></td>
-<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #F0A39A">−$906</td>
-<td style="text-align: right; padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2); color: #F0A39A">−4.5%</td>
+<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #F0A39A">−4.5%</td>
 </tr>
 
 <tr>
-<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; border-bottom: 1px solid rgba(200,169,81,.2)">Dec 2, 2026</th>
+<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; min-width: 7em; border-bottom: 1px solid rgba(200,169,81,.2)">Dec 2, 2026</th>
 <td style="padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2)"><div aria-hidden="true" style="display: flex; align-items: center; height: 16px"><div style="flex: 1; display: flex; justify-content: flex-end"><div style="height: 14px; background: #F0A39A; width: 0.0%"></div></div><div style="width: 1px; height: 16px; background: #B4BED2"></div><div style="flex: 1; display: flex"><div style="height: 14px; background: #C8A951; width: 40.2%"></div></div></div></td>
-<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+$462</td>
-<td style="text-align: right; padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+2.3%</td>
+<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+2.3%</td>
 </tr>
 
 <tr>
-<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; border-bottom: 1px solid rgba(200,169,81,.2)">Dec 1, 2026</th>
+<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; min-width: 7em; border-bottom: 1px solid rgba(200,169,81,.2)">Dec 1, 2026</th>
 <td style="padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2)"><div aria-hidden="true" style="display: flex; align-items: center; height: 16px"><div style="flex: 1; display: flex; justify-content: flex-end"><div style="height: 14px; background: #F0A39A; width: 0.0%"></div></div><div style="width: 1px; height: 16px; background: #B4BED2"></div><div style="flex: 1; display: flex"><div style="height: 14px; background: #C8A951; width: 38.6%"></div></div></div></td>
-<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+$444</td>
-<td style="text-align: right; padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+2.2%</td>
+<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+2.2%</td>
 </tr>
 
 </tbody>
@@ -401,29 +393,26 @@ a{color:#C8A951}a:hover{color:#E3CB86}
 </div>
 </div>
 <div style="overflow-x: auto; border: 1px solid rgba(200,169,81,.3)">
-<table class="t" style="width: 100%; min-width: 620px; font-size: 16px; font-variant-numeric: tabular-nums">
+<table class="t live-t" style="width: 100%; min-width: 260px; font-size: 16px; font-variant-numeric: tabular-nums">
 <thead>
 <tr>
-<th scope="col" style="width: 26%; text-align: left; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Week</th>
-<th scope="col" style="width: 38%; text-align: center; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Loss · Profit</th>
-<th scope="col" style="width: 20%; text-align: right; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Per $20k unit</th>
-<th scope="col" style="width: 16%; text-align: right; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Of the unit</th>
+<th scope="col" style="width: 30%; text-align: left; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Week</th>
+<th scope="col" style="width: 50%; text-align: center; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Loss · Profit</th>
+<th scope="col" style="width: 20%; text-align: right; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Return</th>
 </tr>
 </thead>
 <tbody>
 
 <tr>
-<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; border-bottom: 1px solid rgba(200,169,81,.2)">Week of Dec 14, 2026</th>
+<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; min-width: 7em; border-bottom: 1px solid rgba(200,169,81,.2)">Week of Dec 14, 2026</th>
 <td style="padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2)"><div aria-hidden="true" style="display: flex; align-items: center; height: 16px"><div style="flex: 1; display: flex; justify-content: flex-end"><div style="height: 14px; background: #F0A39A; width: 0.0%"></div></div><div style="width: 1px; height: 16px; background: #B4BED2"></div><div style="flex: 1; display: flex"><div style="height: 14px; background: #C8A951; width: 100.0%"></div></div></div></td>
-<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+$575</td>
-<td style="text-align: right; padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+2.9%</td>
+<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+2.9%</td>
 </tr>
 
 <tr>
-<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; border-bottom: 1px solid rgba(200,169,81,.2)">Week of Nov 30, 2026</th>
+<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; min-width: 7em; border-bottom: 1px solid rgba(200,169,81,.2)">Week of Nov 30, 2026</th>
 <td style="padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2)"><div aria-hidden="true" style="display: flex; align-items: center; height: 16px"><div style="flex: 1; display: flex; justify-content: flex-end"><div style="height: 14px; background: #F0A39A; width: 0.0%"></div></div><div style="width: 1px; height: 16px; background: #B4BED2"></div><div style="flex: 1; display: flex"><div style="height: 14px; background: #C8A951; width: 0.1%"></div></div></div></td>
-<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+$0</td>
-<td style="text-align: right; padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+0.0%</td>
+<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+0.0%</td>
 </tr>
 
 </tbody>
@@ -448,22 +437,20 @@ a{color:#C8A951}a:hover{color:#E3CB86}
 </div>
 </div>
 <div style="overflow-x: auto; border: 1px solid rgba(200,169,81,.3)">
-<table class="t" style="width: 100%; min-width: 620px; font-size: 16px; font-variant-numeric: tabular-nums">
+<table class="t live-t" style="width: 100%; min-width: 260px; font-size: 16px; font-variant-numeric: tabular-nums">
 <thead>
 <tr>
-<th scope="col" style="width: 26%; text-align: left; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Month</th>
-<th scope="col" style="width: 38%; text-align: center; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Loss · Profit</th>
-<th scope="col" style="width: 20%; text-align: right; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Per $20k unit</th>
-<th scope="col" style="width: 16%; text-align: right; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Of the unit</th>
+<th scope="col" style="width: 30%; text-align: left; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Month</th>
+<th scope="col" style="width: 50%; text-align: center; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Loss · Profit</th>
+<th scope="col" style="width: 20%; text-align: right; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Return</th>
 </tr>
 </thead>
 <tbody>
 
 <tr>
-<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; border-bottom: 1px solid rgba(200,169,81,.2)">Dec 2026</th>
+<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; min-width: 7em; border-bottom: 1px solid rgba(200,169,81,.2)">Dec 2026</th>
 <td style="padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2)"><div aria-hidden="true" style="display: flex; align-items: center; height: 16px"><div style="flex: 1; display: flex; justify-content: flex-end"><div style="height: 14px; background: #F0A39A; width: 0.0%"></div></div><div style="width: 1px; height: 16px; background: #B4BED2"></div><div style="flex: 1; display: flex"><div style="height: 14px; background: #C8A951; width: 100.0%"></div></div></div></td>
-<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+$576</td>
-<td style="text-align: right; padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+2.9%</td>
+<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+2.9%</td>
 </tr>
 
 </tbody>
@@ -488,22 +475,20 @@ a{color:#C8A951}a:hover{color:#E3CB86}
 </div>
 </div>
 <div style="overflow-x: auto; border: 1px solid rgba(200,169,81,.3)">
-<table class="t" style="width: 100%; min-width: 620px; font-size: 16px; font-variant-numeric: tabular-nums">
+<table class="t live-t" style="width: 100%; min-width: 260px; font-size: 16px; font-variant-numeric: tabular-nums">
 <thead>
 <tr>
-<th scope="col" style="width: 26%; text-align: left; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Quarter</th>
-<th scope="col" style="width: 38%; text-align: center; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Loss · Profit</th>
-<th scope="col" style="width: 20%; text-align: right; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Per $20k unit</th>
-<th scope="col" style="width: 16%; text-align: right; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Of the unit</th>
+<th scope="col" style="width: 30%; text-align: left; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Quarter</th>
+<th scope="col" style="width: 50%; text-align: center; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Loss · Profit</th>
+<th scope="col" style="width: 20%; text-align: right; padding: 12px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #B4BED2; border-bottom: 1px solid rgba(200,169,81,.3)">Return</th>
 </tr>
 </thead>
 <tbody>
 
 <tr>
-<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; border-bottom: 1px solid rgba(200,169,81,.2)">Q4 2026</th>
+<th scope="row" style="text-align: left; padding: 13px 16px; font-weight: 500; min-width: 7em; border-bottom: 1px solid rgba(200,169,81,.2)">Q4 2026</th>
 <td style="padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2)"><div aria-hidden="true" style="display: flex; align-items: center; height: 16px"><div style="flex: 1; display: flex; justify-content: flex-end"><div style="height: 14px; background: #F0A39A; width: 0.0%"></div></div><div style="width: 1px; height: 16px; background: #B4BED2"></div><div style="flex: 1; display: flex"><div style="height: 14px; background: #C8A951; width: 100.0%"></div></div></div></td>
-<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+$576</td>
-<td style="text-align: right; padding: 13px 16px; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+2.9%</td>
+<td style="text-align: right; padding: 13px 16px; font-weight: 700; border-bottom: 1px solid rgba(200,169,81,.2); color: #FFFFFF">+2.9%</td>
 </tr>
 
 </tbody>
@@ -751,7 +736,7 @@ a{color:#C8A951}a:hover{color:#E3CB86}
 <p style="margin: 0"><b style="color: #FFFFFF">Educational only.</b> This page is for general information. It is not investment, legal or tax advice, and not an offer or solicitation to buy or sell any security, futures contract or investment product.</p>
 <p style="margin: 0"><b style="color: #FFFFFF">Track record.</b> Headline figures reflect 184 demo-account trades from February to October 2026, called in real time in a Discord channel. The trades are not independently broker-reconciled and the log is not an audited record. Past performance does not guarantee future results. The edge may weaken or disappear.</p>
 <p style="margin: 0"><b style="color: #FFFFFF">Loss limits.</b> The daily, weekly and monthly loss limits are operating rules applied by Ekantik. They are not guarantees. Market gaps, fast markets and execution delays can cause losses beyond a stated limit. “Engineered” and “airworthy” describe a risk-management philosophy, not an assurance that loss will be avoided.</p>
-<p style="margin: 0"><b style="color: #FFFFFF">Live account figures.</b> Live figures are realized profit or loss on closed positions, computed from Tradovate order records loaded by Ekantik through a logged admin process and stated per $20,000 unit of capital, after estimated commissions and fees. Costs are estimated at published Tradovate Free plan rates ($5.74 per ES round turn, $1.88 per MES round turn, including exchange, clearing and NFA fees) and may differ from the amounts actually charged. They are not independently audited. The live record is short and may not be representative.</p>
+<p style="margin: 0"><b style="color: #FFFFFF">Live account figures.</b> Live figures are realized profit or loss on closed positions, computed from Tradovate order records loaded by Ekantik through a logged admin process and stated as a percentage of one $20,000 unit of capital, after estimated commissions and fees. Costs are estimated at published Tradovate Free plan rates ($5.74 per ES round turn, $1.88 per MES round turn, including exchange, clearing and NFA fees) and may differ from the amounts actually charged. They are not independently audited. The live record is short and may not be representative.</p>
 <p style="margin: 0"><b style="color: #FFFFFF">Demo account record.</b> The demo account record reflects simulated trading with no real money at risk, stated per $20,000 unit after estimated trading costs. It is provided as a historical reference only. Simulated results have inherent limitations, and no representation is made that any account will or is likely to achieve similar results. Results in a real account will differ, because of execution, slippage, fees, liquidity and the pressure of trading real capital. Investors should rely only on live performance when making a decision.</p>
 <p style="margin: 0"><b style="color: #FFFFFF">Virtual accounts.</b> Virtual accounts copy the strategy's trades into a simulated account with no real money at risk. Simulated fills, costs and results differ from those of a real account, and simulated results have inherent limitations. Trades are copied through Duplikium, a third-party service. Neither Duplikium nor Tradovate is affiliated with Ekantik, and copied trades can be delayed, partly filled or missed. Followers connect their own accounts in Duplikium and pay Duplikium directly. Ekantik never receives their login details and receives no part of the fee. A virtual account is offered for observation only and is not an offer of advisory or trading services.</p>
 <p style="margin: 0"><b style="color: #FFFFFF">Aviation figures</b> are industry-reported (Airbus) context and are used as an analogy only.</p>
