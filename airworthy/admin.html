@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Airworthy admin · Live record upload</title>
+<style>
+:root { --navy: #131E36; --ink: #1B2A4A; --gold: #C8A951; --gold-dark: #7A5F17; --ivory: #FAF8F5; --line: #E4DFD3; --muted: #5B6577; --red: #9B2C1F; --green: #1F6B3A; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--ivory); }
+header { background: var(--navy); color: #fff; padding: 22px clamp(16px, 5vw, 48px); display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+header .brand { font-family: Georgia, "Times New Roman", serif; letter-spacing: .18em; color: var(--gold); font-size: 20px; }
+header .sub { color: #B4BED2; font-size: 14px; }
+header a { margin-left: auto; color: #fff; font-size: 14px; }
+main { max-width: 980px; margin: 0 auto; padding: 32px clamp(16px, 5vw, 48px) 80px; display: flex; flex-direction: column; gap: 24px; }
+h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 30px; margin: 0; }
+h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: 21px; margin: 0 0 12px; display: flex; gap: 10px; align-items: center; }
+h2 .n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--gold); font: 700 14px/28px sans-serif; text-align: center; }
+section { background: #fff; border: 1px solid var(--line); padding: 24px; }
+section[hidden] { display: none; }
+p { margin: 0 0 10px; }
+.muted { color: var(--muted); font-size: 14px; }
+label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+input[type=password], input[type=text] { width: 100%; font: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid #B9C0CC; border-radius: 2px; min-height: 44px; }
+.check { display: flex; gap: 8px; align-items: center; font-weight: 400; margin: 10px 0 0; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 14px; }
+button { font: inherit; font-weight: 700; font-size: 15px; padding: 11px 22px; min-height: 44px; border-radius: 2px; border: 1px solid var(--ink); background: var(--ink); color: #fff; cursor: pointer; }
+button.gold { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+button.plain { background: #fff; color: var(--ink); }
+button:disabled { opacity: .5; cursor: default; }
+button:focus-visible, input:focus-visible, .drop:focus-within { outline: 3px solid var(--gold); outline-offset: 2px; }
+.drop { border: 2px dashed #B9C0CC; padding: 28px; text-align: center; background: var(--ivory); }
+.drop.over { border-color: var(--gold); background: #FFF8E6; }
+.status { min-height: 1.5em; margin: 12px 0 0; font-size: 15px; }
+.status.bad { color: var(--red); }
+.status.good { color: var(--green); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 0 0 16px; }
+.fact { border-top: 2px solid var(--gold); padding-top: 8px; }
+.fact b { display: block; font-family: Georgia, serif; font-size: 24px; font-variant-numeric: tabular-nums; }
+.fact span { font-size: 13px; color: var(--muted); }
+.warn { border-left: 4px solid var(--gold); background: #FFF8E6; padding: 10px 14px; margin: 0 0 10px; font-size: 15px; }
+.warn.red { border-color: var(--red); background: #FBEDEB; }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; white-space: normal; vertical-align: bottom; }
+td.num, th.num { text-align: right; }
+.tag { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: var(--line); }
+.tag.new { background: #E3F1E7; color: var(--green); }
+.tag.changed { background: #FBEDEB; color: var(--red); }
+.neg { color: var(--red); }
+code { font-size: 14px; background: var(--ivory); padding: 1px 4px; }
+ol { margin: 0 0 10px; padding-left: 22px; }
+details summary { cursor: pointer; font-weight: 700; }
+@media (max-width: 520px) { section { padding: 18px 16px; } th, td { padding: 8px 6px; font-size: 14px; } th { font-size: 11px; letter-spacing: .06em; } .fact b { font-size: 21px; } }
+</style>
+</head>
+<body>
+<header>
+  <span class="brand">AIRWORTHY</span><span class="sub">Admin · live record upload</span>
+  <a href="../">View the public page</a>
+</header>
+<main>
+  <div>
+    <h1>Upload Tradovate records</h1>
+    <p class="muted">Each upload replaces the days it covers on the public live record. The site rebuilds itself about two minutes after you publish. Every upload is saved as a commit, so there is a full history.</p>
+  </div>
+
+  <section id="signin">
+    <h2><span class="n">1</span>Sign in</h2>
+    <form id="signin-form">
+      <label for="token">GitHub access token</label>
+      <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+      <label class="check"><input id="remember" type="checkbox"> Remember on this device</label>
+      <div class="row"><button type="submit">Sign in</button></div>
+    </form>
+    <p class="status" id="signin-status" role="status" aria-live="polite"></p>
+    <details>
+      <summary>How to create the token (one time)</summary>
+      <ol>
+        <li>On GitHub, open Settings, then Developer settings, then Fine-grained tokens, then Generate new token.</li>
+        <li>Resource owner: <b>EkantikCapitalAdvisors</b>. Repository access: only <b>ECFS</b>.</li>
+        <li>Permissions: <b>Contents: Read and write</b>. Nothing else.</li>
+        <li>Set an expiry, generate it, and paste it above.</li>
+      </ol>
+      <p class="muted">The token stays in this browser and is sent only to GitHub. Without "Remember", it is forgotten when you close the tab.</p>
+    </details>
+  </section>
+
+  <section id="upload" hidden>
+    <h2><span class="n">2</span>Upload the Orders export</h2>
+    <p class="muted" id="who"></p>
+    <p>In Tradovate, export the <b>Orders</b> report as CSV. Cover the whole period from the start of the record to today: each upload replaces the days it covers, so a full export is always safe.</p>
+    <div class="drop" id="drop">
+      <p><b>Drop the CSV here</b> or choose it:</p>
+      <input id="file" type="file" accept=".csv,text/csv">
+    </div>
+    <p class="status" id="upload-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="check" hidden>
+    <h2><span class="n">3</span>Check before publishing</h2>
+    <div id="warnings"></div>
+    <div class="facts" id="facts"></div>
+    <div class="tablewrap"><table id="days-table"></table></div>
+    <p class="muted" id="kept"></p>
+  </section>
+
+  <section id="publish" hidden>
+    <h2><span class="n">4</span>Publish</h2>
+    <p>The public page will show:</p>
+    <div class="facts" id="after"></div>
+    <div class="row">
+      <button class="gold" id="publish-btn" type="button">Publish to the live record</button>
+      <button class="plain" id="cancel-btn" type="button">Cancel</button>
+    </div>
+    <p class="status" id="publish-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="history" hidden>
+    <h2>Upload history</h2>
+    <div class="tablewrap"><table id="history-table"></table></div>
+    <p class="muted">Costs used: $2.87 per ES contract per side and $0.94 per MES contract per side (Tradovate Free plan, with exchange, clearing and NFA fees). Returns are per $20,000 unit.</p>
+  </section>
+</main>
+<script src="tradovate.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
