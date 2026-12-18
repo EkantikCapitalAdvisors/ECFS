@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Build: score the live campaigns (feeds/live.json, written by scripts/ibkr-flex.js), score the
-// combined demo record by quarter, and render index.html from src/index.template.html + config.js.
+// combined demo record by quarter, and render archive/index.html from src/index.template.html + config.js.
 // Everything is rendered at build time; the daily workflow rebuilds after each trading day.
 //   node scripts/build.js            dev build: null config fields render as red [DATA REQUIRED] chips
 //   node scripts/build.js --prod     production: fails while any required config field is null
@@ -272,8 +272,9 @@ async function main() {
   const demo = await demoSnapshot();
   const live = readLive();
   const tpl = fs.readFileSync(path.join(ROOT, 'src/index.template.html'), 'utf8');
-  fs.writeFileSync(path.join(ROOT, 'index.html'), render(tpl, context(live, demo)));
-  console.log('Built index.html (' + (PROD ? 'prod' : 'dev') + ', ' + TODAY + '). Demo quarters: ' + (demo && demo.ok ? demo.quarters.length : 0) +
+  fs.mkdirSync(path.join(ROOT, 'archive'), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, 'archive', 'index.html'), render(tpl, context(live, demo)));
+  console.log('Built archive/index.html (' + (PROD ? 'prod' : 'dev') + ', ' + TODAY + '). Demo quarters: ' + (demo && demo.ok ? demo.quarters.length : 0) +
     '. Live campaigns: ' + (live && live.campaigns ? live.campaigns.length : 0) + '.');
 }
 

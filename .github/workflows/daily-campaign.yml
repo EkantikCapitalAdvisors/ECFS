@@ -1,5 +1,5 @@
 # Pulls the live IBKR account (Flex Web Service), re-scores the quarterly campaign,
-# rebuilds index.html and commits it. GitHub Pages then republishes from the branch.
+# rebuilds archive/index.html (the archived Cash-Flow page) and commits it. GitHub Pages then republishes from the branch.
 # Needs repository secrets IBKR_FLEX_TOKEN and IBKR_FLEX_QUERY_ID (see scripts/ibkr-flex.js).
 name: Daily campaign update
 
@@ -43,7 +43,7 @@ jobs:
         run: |
           git config user.name "campaign-bot"
           git config user.email "campaign-bot@users.noreply.github.com"
-          git add index.html feeds/
+          git add archive/index.html feeds/
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git commit -m "Daily campaign update $(date -u +%Y-%m-%d)"
           git push
