@@ -67,7 +67,7 @@ test('the page builds from the record, with live figures in the hero', () => {
   const record = { unit_usd: 20000, updated: '2027-01-05', days: [['2026-12-01', 1.5], ['2026-12-02', -2.2], ['2027-01-04', 3]], uploads: [] };
   const html = build({ src, record, endpoint: 'https://example.com/form' });
   assert.ok(!/\{\{|<sc-/.test(html));
-  assert.match(html, /\+2\.3%<\/div>\s*<div[^>]*>live return since Dec 1, 2026, after costs/);
+  assert.match(html, /\+2\.3%<\/div>\s*<div[^>]*>live return since Dec 1, 2026, after trading costs/);
   assert.match(html, /−2\.2%<\/div>\s*<div[^>]*>worst live day, inside the 5% daily limit/);
   assert.match(html, /Last updated from Tradovate records on Jan 5, 2027\./);
   assert.match(html, /data-panel="quarter"[\s\S]*Q1 2027/);
