@@ -15,7 +15,7 @@ test('long ES round trip: points x $50 less costs on both sides', () => {
   const out = A.parseOrders([HEAD,
     row('Buy', 'ESZ6', 'ES', '5000', 1, '12/01/2026 09:00:00'),
     row('Sell', 'ESZ6', 'ES', '5010', 1, '12/01/2026 09:30:00')].join('\n'));
-  assert.deepStrictEqual(out.days, [['2026-12-01', 494.26]]); // 10 x 50 - 2 x 2.87
+  assert.deepStrictEqual(out.days, [['2026-12-01', 494.26, 494.26]]); // 10 x 50 - 2 x 2.87; one unit = the whole account
   assert.strictEqual(out.fills, 2);
   assert.deepStrictEqual(out.open, []);
 });
@@ -27,9 +27,28 @@ test('short MES with a partial close, cancelled rows ignored, losses booked on t
     row('Buy', 'MESZ6', 'MES', '5004', 1, '12/02/2026 11:00:00'),
     row('Buy', 'MESZ6', 'MES', '5006', 1, '12/03/2026 09:00:00', 'Filled', 'AutoLiq')].join('\r\n'));
   // Dec 2: 3 contract-sides of cost, -4 pts x $5 on one contract. Dec 3: -6 pts x $5, one side of cost.
-  assert.deepStrictEqual(out.days, [['2026-12-02', -22.82], ['2026-12-03', -30.94]]);
+  assert.deepStrictEqual(out.days, [['2026-12-02', -22.82, -22.82], ['2026-12-03', -30.94, -30.94]]);
   assert.strictEqual(out.autoLiq, 1);
   assert.deepStrictEqual(out.products, { MES: 4 });
+});
+
+test('one-unit estimate: half an ES contract is priced as five Micros, whole contracts keep ES costs', () => {
+  const half = A.parseOrders([HEAD,
+    row('Buy', 'ESZ6', 'ES', '5000', 1, '12/01/2026 09:00:00'),
+    row('Sell', 'ESZ6', 'ES', '5010', 1, '12/01/2026 09:30:00')].join('\n'), 2);
+  assert.deepStrictEqual(half.days, [['2026-12-01', 494.26, 240.6]]); // 500 / 2 - 2 sides x 5 MES x 0.94
+  const whole = A.parseOrders([HEAD,
+    row('Buy', 'ESZ6', 'ES', '5000', 2, '12/01/2026 09:00:00'),
+    row('Sell', 'ESZ6', 'ES', '5010', 2, '12/01/2026 09:30:00')].join('\n'), 2);
+  assert.deepStrictEqual(whole.days, [['2026-12-01', 988.52, 494.26]]); // one ES each side per unit
+  const micro = A.parseOrders([HEAD,
+    row('Buy', 'MESZ6', 'MES', '5000', 5, '12/01/2026 09:00:00'),
+    row('Sell', 'MESZ6', 'MES', '5010', 5, '12/01/2026 09:30:00')].join('\n'), 2);
+  assert.deepStrictEqual(micro.days, [['2026-12-01', 240.6, 120.3]]); // Micros scale in proportion
+  assert.deepStrictEqual(A.toPct(half.days, 10000, 2), [['2026-12-01', 2.4713, 2.406]]);
+  const s = A.summarize([['2026-12-01', 1, 0.5], ['2026-12-02', -2, -2.5]]);
+  assert.strictEqual(s.unitTotalPct, -2);
+  assert.deepStrictEqual(s.unitWorst, { date: '2026-12-02', pct: -2.5 });
 });
 
 test('an open position at the end of the file is reported', () => {

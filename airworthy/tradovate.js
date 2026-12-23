@@ -14,6 +14,10 @@
   const COST_PER_SIDE = { ES: 2.87, MES: 0.94 };
   const costPerSide = (product) => (product in COST_PER_SIDE ? COST_PER_SIDE[product] : /^M/.test(product) ? 0.94 : 2.87);
 
+  // Full-size contract -> its Micro, one tenth the size. Used to estimate a single
+  // unit's result when the account trades several units: a fraction of a full-size
+  // contract has to be bought as Micros, which cost more per dollar.
+  const MICRO_OF = { ES: 'MES', NQ: 'MNQ', RTY: 'M2K', YM: 'MYM', CL: 'MCL', GC: 'MGC' };
   const LIMITS = { day: 5, week: 10, month: 20 }; // loss limits, % of a unit
   const REQUIRED = ['Status', 'B/S', 'Contract', 'Product', 'avgPrice', 'filledQty', 'Fill Time'];
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -40,9 +44,12 @@
     return rows;
   }
 
-  // Returns realized profit or loss in dollars per calendar day of the fill,
-  // net of estimated costs, plus facts the admin should see before publishing.
-  function parseOrders(text) {
+  // Returns realized profit or loss in dollars per calendar day of the fill, net of
+  // estimated costs: [day, account $, single-unit $ estimate]. The estimate takes the
+  // same trades at 1/units of the size, priced in Micros where that size is not a
+  // whole full-size contract. Also returns facts the admin should see before publishing.
+  function parseOrders(text, units) {
+    units = units > 0 ? units : 1;
     const rows = csv(String(text).replace(/^\uFEFF/, ''));
     const head = (rows[0] || []).map((x) => x.trim());
     const missing = REQUIRED.filter((n) => head.indexOf(n) < 0);
@@ -63,45 +70,55 @@
       fills.push({
         key: m[3] + p2(m[1]) + p2(m[2]) + p2(m[4]) + m[5] + m[6],
         day: m[3] + '-' + p2(m[1]) + '-' + p2(m[2]),
-        contract: (r[ix.Contract] || '').trim(), pv: POINT_VALUE[product], fee: costPerSide(product),
+        contract: (r[ix.Contract] || '').trim(), product: product, pv: POINT_VALUE[product], fee: costPerSide(product),
         signed: /buy/i.test(r[ix['B/S']]) ? qty : -qty, px: px,
       });
     }
     if (!fills.length) throw new RecordError('empty', 'No filled orders in this file.');
     fills.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
-    const pos = {}, days = new Map();
+    const pos = {}, days = new Map(), unit = new Map();
+    const unitCost = (f, n) => {
+      const share = n / units, micro = MICRO_OF[f.product];
+      if (micro && Math.abs(share - Math.round(share)) > 1e-9) return share * 10 * costPerSide(micro);
+      return share * f.fee;
+    };
     for (const f of fills) {
       const n = Math.abs(f.signed);
       days.set(f.day, (days.get(f.day) || 0) - n * f.fee);
+      unit.set(f.day, (unit.get(f.day) || 0) - unitCost(f, n));
       const P = pos[f.contract] || (pos[f.contract] = { q: 0, avg: 0 });
       if (P.q === 0 || (P.q > 0) === (f.signed > 0)) {
         P.avg = (P.avg * Math.abs(P.q) + f.px * n) / (Math.abs(P.q) + n); P.q += f.signed;
       } else {
         const closed = Math.min(n, Math.abs(P.q));
-        days.set(f.day, days.get(f.day) + (f.px - P.avg) * closed * f.pv * (P.q > 0 ? 1 : -1));
+        const pl = (f.px - P.avg) * closed * f.pv * (P.q > 0 ? 1 : -1);
+        days.set(f.day, days.get(f.day) + pl);
+        unit.set(f.day, unit.get(f.day) + pl / units);
         P.q += f.signed; if (n > closed) P.avg = f.px;
       }
     }
     const open = Object.keys(pos).filter((c) => pos[c].q !== 0).map((c) => ({ contract: c, qty: pos[c].q }));
-    const list = Array.from(days.entries()).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map((d) => [d[0], Math.round(d[1] * 100) / 100]);
+    const cents = (v) => Math.round(v * 100) / 100;
+    const list = Array.from(days.entries()).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map((d) => [d[0], cents(d[1]), cents(unit.get(d[0]))]);
     return { days: list, fills: fills.length, products: products, autoLiq: autoLiq, open: open, from: list[0][0], to: list[list.length - 1][0] };
   }
 
-  // Dollars for the whole account -> % of one unit, 4 decimals.
+  // Dollars -> % of capital, 4 decimals: [day, account %, single-unit estimate %].
   function toPct(days, unitUsd, units) {
-    return days.map((d) => [d[0], Math.round((d[1] / (units || 1) / unitUsd) * 100 * 10000) / 10000]);
+    const p = (v) => Math.round((v / unitUsd) * 100 * 10000) / 10000;
+    return days.map((d) => [d[0], p(d[1] / (units || 1))].concat(d.length > 2 ? [p(d[2])] : []));
   }
 
   // Each day in the upload replaces that day on the record; other days stay.
   function mergeDays(current, incoming) {
-    const map = new Map(current.map((d) => [d[0], d[1]]));
+    const map = new Map(current.map((d) => [d[0], d]));
     const rows = incoming.map((d) => {
-      const before = map.has(d[0]) ? map.get(d[0]) : null;
+      const before = map.has(d[0]) ? map.get(d[0])[1] : null;
       const status = before === null ? 'new' : Math.abs(before - d[1]) < 0.00005 ? 'same' : 'changed';
-      map.set(d[0], d[1]);
-      return { date: d[0], before: before, after: d[1], status: status };
+      map.set(d[0], d);
+      return { date: d[0], before: before, after: d[1], unit: d.length > 2 ? d[2] : null, status: status };
     });
-    const days = Array.from(map.entries()).sort((a, b) => (a[0] < b[0] ? -1 : 1));
+    const days = Array.from(map.values()).sort((a, b) => (a[0] < b[0] ? -1 : 1));
     const count = (s) => rows.filter((r) => r.status === s).length;
     return { days: days, rows: rows, added: count('new'), changed: count('changed'), same: count('same'), kept: current.length - count('changed') - count('same') };
   }
@@ -124,12 +141,15 @@
     days.forEach((d) => { if (d[1] <= -LIMITS.day) breaches.push({ period: 'Daily', label: dayName(d[0]), pct: d[1] }); });
     group(weekOf).forEach((v, k) => { if (v <= -LIMITS.week) breaches.push({ period: 'Weekly', label: 'Week of ' + dayName(k), pct: v }); });
     group((iso) => iso.slice(0, 7)).forEach((v, k) => { if (v <= -LIMITS.month) breaches.push({ period: 'Monthly', label: MON[+k.slice(5) - 1] + ' ' + k.slice(0, 4), pct: v }); });
-    return { totalPct: sum(days), worst: { date: worst[0], pct: worst[1] }, up: days.filter((d) => d[1] > 0).length, n: days.length, from: days[0][0], to: days[days.length - 1][0], breaches: breaches };
+    const est = days.map((d) => [d[0], d.length > 2 ? d[2] : d[1]]);
+    const estWorst = est.reduce((a, b) => (b[1] < a[1] ? b : a));
+    return { totalPct: sum(days), unitTotalPct: sum(est), unitWorst: { date: estWorst[0], pct: estWorst[1] }, worst: { date: worst[0], pct: worst[1] }, up: days.filter((d) => d[1] > 0).length, n: days.length, from: days[0][0], to: days[days.length - 1][0], breaches: breaches };
   }
 
   // Stable, readable JSON: one day per line, so each upload is a clean diff.
   function serializeRecord(record) {
-    return JSON.stringify(record, null, 2).replace(/\[\n\s+"(\d{4}-\d{2}-\d{2})",\n\s+(-?[\d.e-]+)\n\s+\]/g, '["$1", $2]') + '\n';
+    return JSON.stringify(record, null, 2).replace(/\[\n\s+"(\d{4}-\d{2}-\d{2})",\n\s+(-?[\d.e-]+)(?:,\n\s+(-?[\d.e-]+))?\n\s+\]/g,
+      (m, day, a, b) => '["' + day + '", ' + a + (b !== undefined ? ', ' + b : '') + ']') + '\n';
   }
 
   function validateRecord(rec) {
@@ -137,7 +157,8 @@
     if (!(rec.unit_usd > 0)) throw new RecordError('record', 'The record has no unit size.');
     let prev = '';
     rec.days.forEach((d) => {
-      if (!Array.isArray(d) || !/^\d{4}-\d{2}-\d{2}$/.test(d[0]) || typeof d[1] !== 'number' || !isFinite(d[1])) throw new RecordError('record', 'Bad day entry: ' + JSON.stringify(d));
+      const num = (v) => typeof v === 'number' && isFinite(v);
+      if (!Array.isArray(d) || (d.length !== 2 && d.length !== 3) || !/^\d{4}-\d{2}-\d{2}$/.test(d[0]) || !num(d[1]) || (d.length === 3 && !num(d[2]))) throw new RecordError('record', 'Bad day entry: ' + JSON.stringify(d));
       if (d[0] <= prev) throw new RecordError('record', 'Days are out of order at ' + d[0] + '.');
       prev = d[0];
     });

@@ -21,7 +21,7 @@ function build({ src, record, endpoint }) {
   const C = new Function('DCLogic', 'return (' + logicSrc.replace(/^class Component/, 'class') + ')')(DCLogic);
   const comp = new C();
   comp.props = { lastUpdated: A.dayName(record.updated), accountUnits: 1, unitUsd: record.unit_usd };
-  comp.state.days = record.days.map((d) => [d[0], (d[1] / 100) * record.unit_usd]);
+  comp.state.days = record.days.map((d) => [d[0], (d[1] / 100) * record.unit_usd].concat(d.length > 2 ? [(d[2] / 100) * record.unit_usd] : []));
 
   const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const get = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);

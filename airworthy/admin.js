@@ -84,7 +84,7 @@
 
   function prepare(name, text) {
     var parsed;
-    try { parsed = A.parseOrders(text); }
+    try { parsed = A.parseOrders(text, record.account_units || 1); }
     catch (e) { say('upload-status', e.message || 'Could not read fills from that file.', 'bad'); show('check', false); show('publish', false); return; }
     var incoming = A.toPct(parsed.days, record.unit_usd, record.account_units || 1);
     var merged = A.mergeDays(record.days, incoming);
@@ -113,13 +113,14 @@
     });
 
     var t = $('days-table'); t.textContent = '';
-    t.appendChild(el('thead', {}, [el('tr', {}, [el('th', { text: 'Day' }), el('th', { class: 'num', text: 'On the site now' }), el('th', { class: 'num', text: 'From this file' }), el('th', { text: 'Status' })])]));
+    t.appendChild(el('thead', {}, [el('tr', {}, [el('th', { text: 'Day' }), el('th', { class: 'num', text: 'On the site now' }), el('th', { class: 'num', text: 'From this file' }), el('th', { class: 'num', text: 'One unit, est.' }), el('th', { text: 'Status' })])]));
     var tb = el('tbody');
     m.rows.slice().reverse().forEach(function (r) {
       tb.appendChild(el('tr', {}, [
         el('td', { text: A.dayName(r.date) }),
         el('td', { class: 'num' + (r.before < 0 ? ' neg' : ''), text: pct(r.before) }),
         el('td', { class: 'num' + (r.after < 0 ? ' neg' : ''), text: pct(r.after) }),
+        el('td', { class: 'num' + (r.unit < 0 ? ' neg' : ''), text: r.unit === null ? '' : pct(r.unit) }),
         el('td', {}, [el('span', { class: 'tag ' + r.status, text: r.status })]),
       ]));
     });
@@ -127,7 +128,7 @@
     $('kept').textContent = m.kept ? m.kept + ' other day' + (m.kept === 1 ? '' : 's') + ' on the record ' + (m.kept === 1 ? 'is' : 'are') + ' not in this file and stay as they are.' : '';
 
     var a = $('after'); a.textContent = '';
-    [[pct(after.totalPct), 'since ' + A.dayName(after.from)], [pct(after.worst.pct), 'worst day, ' + A.dayName(after.worst.date)], [after.up + ' of ' + after.n, 'days in profit'], [A.dayName(after.to), 'latest day']].forEach(function (f) {
+    [[pct(after.totalPct), 'since ' + A.dayName(after.from)], [pct(after.unitTotalPct), 'one $' + record.unit_usd.toLocaleString('en-US') + ' unit, estimated'], [pct(after.worst.pct), 'worst day, ' + A.dayName(after.worst.date)], [after.up + ' of ' + after.n, 'days in profit'], [A.dayName(after.to), 'latest day']].forEach(function (f) {
       a.appendChild(el('div', { class: 'fact' }, [el('b', { text: f[0] }), el('span', { text: f[1] })]));
     });
     show('check', true); show('publish', true);
