@@ -1,5 +1,5 @@
 // Airworthy live record: reads a Tradovate Orders export and turns it into
-// daily returns per $20,000 unit, after estimated trading costs.
+// daily returns as a percentage of capital, after estimated trading costs.
 // Shared by the admin page (browser) and the site build and tests (Node).
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();

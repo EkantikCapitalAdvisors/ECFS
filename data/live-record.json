@@ -1,6 +1,6 @@
 {
-  "unit_usd": 20000,
-  "account_units": 1,
+  "unit_usd": 10000,
+  "account_units": 2,
   "cost_per_side_usd": {
     "ES": 2.87,
     "MES": 0.94
